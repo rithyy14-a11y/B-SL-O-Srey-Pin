@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe6f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Gift</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe6f0, #ffd6e7);
+      font-family: sans-serif;
+      overflow-x: hidden;
+      padding: calc(70px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(20px + env(safe-area-inset-bottom)) env(safe-area-inset-left)
+    }
+
+    h1 {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 42px;
+      color: #c2185b;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, .15);
+      z-index: 10
+    }
+
+    .tree {
+      font-size: 240px;
+      text-align: center;
+      margin-bottom: -40px;
+      line-height: 1
+    }
+
+    .gift {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      cursor: pointer;
+      transition: transform .3s;
+      margin: 0 auto;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation
+    }
+
+    .gift:hover {
+      transform: scale(1.05)
+    }
+
+    .box {
+      width: 130px;
+      height: 98px;
+      background: #e91e63;
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .2)
+    }
+
+    .lid {
+      width: 143px;
+      height: 28px;
+      background: #c2185b;
+      border-radius: 8px;
+      position: absolute;
+      top: -14px;
+      left: -6.5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .2)
+    }
+
+    .ribbon-v {
+      position: absolute;
+      width: 20px;
+      height: 100%;
+      background: #ffeb3b;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0
+    }
+
+    .ribbon-h {
+      position: absolute;
+      height: 20px;
+      width: 100%;
+      background: #ffeb3b;
+      top: 50%;
+      transform: translateY(-50%)
+    }
+
+    .bow {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px
+    }
+
+    .image {
+      display: none;
+      max-width: 90vw;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+      animation: pop .5s ease
+    }
+
+    .image.show {
+      display: block;
+      animation: pop .5s ease
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0);
+        opacity: 0
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .hint {
+      text-align: center;
+      margin-top: 16px;
+      color: #c2185b;
+      font-size: 18px
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: clamp(28px, 9vw, 42px)
+      }
+
+      .tree {
+        font-size: clamp(150px, 55vw, 240px);
+        margin-bottom: -25px
+      }
+
+      .gift {
+        transform: scale(.88);
+      }
+
+      .gift:hover {
+        transform: scale(.93)
+      }
+
+      .image {
+        max-width: calc(100vw - 24px);
+        max-height: 72dvh
+      }
+
+      .hint {
+        font-size: 16px
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      body {
+        padding-top: calc(55px + env(safe-area-inset-top))
+      }
+
+      h1 {
+        top: calc(8px + env(safe-area-inset-top));
+        font-size: 28px
+      }
+
+      .tree {
+        display: none
+      }
+
+      .gift {
+        transform: scale(.75)
+      }
+
+      .image {
+        max-height: 78dvh
+      }
+    }
+    
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift,
+      .image {
+        transition: none;
+        animation: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Merry Christmas</h1>
+  <h2>I Love កញ្ញាថ្ពាល់ផ្អែម​😝💋</h2>
+  <div class="tree">🎄</div>
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open gift">
+    <div class="box">
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+    </div>
+    <div class="lid">
+      <div class="ribbon-v"></div>
+    </div>
+    <div class="bow">🎀</div>
+  </div>
+  <p class="hint" id="hint">Tap the gift to open!</p>
+  <img class="image" id="img" src="./SS Snb Jit.jpg" alt="gift">
+  <script>
+    const gift = document.getElementById('gift');
+    const openGift = () => {
+      document.querySelector('.tree').style.display = 'none';
+      gift.style.display = 'none';
+      document.getElementById('hint').style.display = 'none';
+      document.getElementById('img').classList.add('show');
+    };
+
+    gift.addEventListener('click', openGift);
+    gift.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openGift();
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+
+</html>
